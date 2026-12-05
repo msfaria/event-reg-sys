@@ -10,9 +10,8 @@ async function load() {
 
     for (const ev of events) {
       const tr = document.createElement('tr');
-      const action = document.createElement('td');
-      action.append(button('Cancel', () => cancel(ev._id)));
-      tr.append(td(ev.title), td(fmtDate(ev.date)), td(ev.venue), action);
+      const action = actionCell(button('Cancel', () => cancel(ev._id), 'danger', true));
+      tr.append(td(ev.title), td(fmtDisplayDate(ev.date)), td(ev.venue), action);
       tbody.append(tr);
     }
   } catch (err) {

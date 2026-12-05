@@ -15,14 +15,15 @@ async function load() {
 
     for (const ev of events) {
       const tr = document.createElement('tr');
-      tr.append(td(ev.title), td(fmtDate(ev.date)), td(ev.venue), td(`${ev.seatsLeft} / ${ev.seatLimit}`));
+      tr.append(td(ev.title), td(fmtDisplayDate(ev.date)), td(ev.venue), seatsCell(ev));
 
-      const action = document.createElement('td');
-      if (!user) action.textContent = 'Log in to register';
-      else if (user.role === 'admin') action.textContent = '-';
-      else if (mine.has(ev._id)) action.append(button('Cancel', () => act(ev._id, 'DELETE')));
-      else if (ev.seatsLeft === 0) action.textContent = 'Full';
-      else action.append(button('Register', () => act(ev._id, 'POST')));
+      let action;
+      if (!user) action = actionCell(badge('Log in to register'));
+      else if (user.role === 'admin') action = actionCell(badge('Admin view'));
+      else if (mine.has(ev._id)) {
+        action = actionCell(badge('Registered', 'ok'), button('Cancel', () => act(ev._id, 'DELETE'), 'danger', true));
+      } else if (ev.seatsLeft === 0) action = actionCell(badge('Full'));
+      else action = actionCell(button('Register', () => act(ev._id, 'POST'), 'primary', true));
 
       tr.append(action);
       tbody.append(tr);

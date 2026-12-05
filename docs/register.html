@@ -11,13 +11,19 @@
 </head>
 <body>
   <nav id="nav"></nav>
-  <h1>Create Account</h1>
-  <p id="msg"></p>
-  <form id="register-form">
-    <label>Name <input type="text" name="name" required maxlength="50" /></label>
-    <label>Email <input type="email" name="email" required /></label>
-    <label>Password (min 6 characters) <input type="password" name="password" required minlength="6" /></label>
-    <button type="submit">Register</button>
-  </form>
+  <main class="narrow">
+    <div class="card">
+      <h1>Create Account</h1>
+      <p class="subtitle">Sign up to register for events.</p>
+      <p id="msg"></p>
+      <form id="register-form">
+        <label>Name <input type="text" name="name" required maxlength="50" /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password (min 6 characters) <input type="password" name="password" required minlength="6" /></label>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+      <p class="form-footer">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </main>
 </body>
 </html>

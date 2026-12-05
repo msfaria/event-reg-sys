@@ -15,9 +15,11 @@ async function load() {
 
     for (const ev of events) {
       const tr = document.createElement('tr');
-      const actions = document.createElement('td');
-      actions.append(button('Edit', () => startEdit(ev)), button('Delete', () => remove(ev)));
-      tr.append(td(ev.title), td(fmtDate(ev.date)), td(ev.venue), td(`${ev.seatsLeft} / ${ev.seatLimit}`), actions);
+      const actions = actionCell(
+        button('Edit', () => startEdit(ev), 'secondary', true),
+        button('Delete', () => remove(ev), 'danger', true),
+      );
+      tr.append(td(ev.title), td(fmtDisplayDate(ev.date)), td(ev.venue), seatsCell(ev), actions);
       tbody.append(tr);
     }
   } catch (err) {

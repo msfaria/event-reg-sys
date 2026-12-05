@@ -11,12 +11,18 @@
 </head>
 <body>
   <nav id="nav"></nav>
-  <h1>Login</h1>
-  <p id="msg"></p>
-  <form id="login-form">
-    <label>Email <input type="email" name="email" required /></label>
-    <label>Password <input type="password" name="password" required minlength="6" /></label>
-    <button type="submit">Login</button>
-  </form>
+  <main class="narrow">
+    <div class="card">
+      <h1>Welcome back</h1>
+      <p class="subtitle">Log in to manage your registrations.</p>
+      <p id="msg"></p>
+      <form id="login-form">
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required minlength="6" /></label>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <p class="form-footer">No account yet? <a href="register.html">Create one</a></p>
+    </div>
+  </main>
 </body>
 </html>
