@@ -28,13 +28,15 @@ app.use((err, req, res, next) => {
 
 // Create the admin account from env variables if it does not exist
 async function seedAdmin() {
-  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) return;
-  const email = ADMIN_EMAIL.trim().toLowerCase();
-  if (!(await User.findOne({ email }))) {
-    await User.create({ name: 'Admin', email, password: await bcrypt.hash(ADMIN_PASSWORD, 10), role: 'admin' });
-    console.log('Admin account created');
-  }
+  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = (process.env.ADMIN_PASSWORD || '').trim();
+  if (!email || !password) return console.log('ADMIN_EMAIL / ADMIN_PASSWORD not set: no admin account');
+  await User.findOneAndUpdate(
+    { email },
+    { name: 'Admin', email, password: await bcrypt.hash(password, 10), role: 'admin' },
+    { upsert: true }
+  );
+  console.log(`Admin account ready: ${email}`);
 }
 
 mongoose
